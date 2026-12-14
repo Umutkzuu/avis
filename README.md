@@ -15,8 +15,8 @@ Kamera → Model 1: Algı (poz + takip + durum makinesi)
 |---|---|
 | 1. Olay şeması + simülatör + kural baseline | ✅ |
 | 2a. Model 2 girdisi + değerlendirme metrikleri | ✅ |
-| 2b. Bilge-9B sıfır/az atış baseline (notebook 02) | ⏳ |
-| 2c. Bilge-9B QLoRA | ⏳ |
+| 2b. Bilge-9B sıfır/az atış baseline (notebook 02) | ✅ eğitimsiz model yetersiz |
+| 2c. Bilge-9B LoRA / QLoRA eğitimi (notebook 03) | ⏳ |
 | 3. Değerlendirme altyapısı | ⏳ |
 | 4. Model 1: Mac kamerası → semantik olaylar | ⏳ |
 | 5. Entegrasyon: FastAPI + panel, tamamen yerel | ⏳ |

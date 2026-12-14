@@ -1,0 +1,13 @@
+# Main run on G4 (96 GB): full-precision base, LoRA on all linear layers.
+run_name: lora-bf16
+quantization: none
+lora_r: 16
+lora_alpha: 32
+epochs: 1
+lr: 2.0e-4
+batch_size: 8
+grad_accum: 2
+gradient_checkpointing: false
+n_eval: 500
+n_generate: 50
+hub_repo: umutkzu/avis-model2

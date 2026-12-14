@@ -1,0 +1,12 @@
+# Same recipe on a 4-bit base: what does quantization cost? (runs on L4 or G4)
+run_name: qlora-nf4
+quantization: nf4
+lora_r: 16
+lora_alpha: 32
+epochs: 1
+lr: 2.0e-4
+batch_size: 8
+grad_accum: 2
+n_eval: 500
+n_generate: 50
+hub_repo: umutkzu/avis-model2

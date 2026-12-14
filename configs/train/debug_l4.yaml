@@ -1,0 +1,10 @@
+# Pipeline smoke test on L4 (~15 min): small data, QLoRA. Not for reporting.
+run_name: debug-l4
+quantization: nf4
+n_train: 300
+n_eval: 100
+n_generate: 10
+epochs: 1
+batch_size: 4
+grad_accum: 2
+hub_repo: null
