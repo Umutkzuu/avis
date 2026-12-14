@@ -1,0 +1,6 @@
+id: gym
+name_tr: Spor salonu
+rest_surfaces: [mat]            # lying on a mat is exercise
+seating: [chair]
+escalate_after_s: 45
+critical_objects: [weapon, fire]

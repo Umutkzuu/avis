@@ -1,0 +1,6 @@
+id: classroom
+name_tr: Sınıf
+rest_surfaces: []
+seating: [chair]
+escalate_after_s: 20
+critical_objects: [weapon, knife, fire]   # a knife is critical here, unlike a kitchen

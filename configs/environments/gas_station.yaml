@@ -1,0 +1,6 @@
+id: gas_station
+name_tr: Benzin istasyonu
+rest_surfaces: []
+seating: []
+escalate_after_s: 30
+critical_objects: [weapon, fire]

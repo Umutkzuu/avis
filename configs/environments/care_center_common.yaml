@@ -1,0 +1,6 @@
+id: care_center_common
+name_tr: Bakım merkezi ortak alanı
+rest_surfaces: []
+seating: [chair, wheelchair]
+escalate_after_s: 20
+critical_objects: [weapon, fire]

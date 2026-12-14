@@ -1,0 +1,6 @@
+id: hospital_room
+name_tr: Hastane odası
+rest_surfaces: [bed]            # lying here is expected
+seating: [chair, wheelchair]
+escalate_after_s: 30            # no assistance after a fall -> escalate
+critical_objects: [weapon, fire]
