@@ -12,3 +12,13 @@
 - `eval/metrics.py`: accuracy, macro-F1, yanlış alarm oranı, kaçırılan ciddi olay oranı, eksik yükseltme oranı, geçersiz çıktı oranı.
 - Kural motoru (test, n=500): acc 0,896 · macro-F1 0,886 · yanlış alarm 0,159 · kaçırılan ciddi 0,000.
 - `notebooks/02_bilge_baseline.ipynb`: Bilge-9B-Base sıfır atış ve 4-atış (seçenek olasılığı ile puanlama), Colab T4, fp16.
+
+## 2026-12-14 — Notebook 02 sonuçları (Colab T4, fp16, n=200 test)
+| Model | acc | macro-F1 | yanlış alarm | kaçırılan ciddi | s/örnek |
+|---|---|---|---|---|---|
+| Kural motoru | 0,915 | 0,905 | 0,133 | 0,000 | — |
+| Bilge-9B sıfır atış | 0,160 | 0,076 | 1,000 | 0,000 | 1,55 |
+| Bilge-9B 4-atış | 0,535 | 0,235 | 0,029 | 0,804 | 3,89 |
+- Sıfır atış: her şeye ESCALATE (önyargı). 4-atış: neredeyse her şeye NORMAL; düşmelerin %80'ini kaçırıyor.
+- Serbest üretim: 6/6 geçersiz JSON; base model talimat formatını izleyemiyor.
+- Sonuç: eğitimsiz Bilge-9B-Base Model 2 olarak kullanılamaz → QLoRA SFT gerekli (notebook 03).
