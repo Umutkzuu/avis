@@ -107,6 +107,32 @@ def load_model(cfg: SFTConfig, for_training: bool = True):
     return model, tok, dtype
 
 
+def training_kwargs(cfg: SFTConfig, out: Path, bf16: bool) -> dict:
+    """TrainingArguments for transformers 5.x (warmup ratio -> warmup_steps float, group_by_length ->
+    train_sampling_strategy). Unknown keys are dropped with a warning so a library bump fails loudly
+    in the log instead of crashing mid-session."""
+    import dataclasses
+    import warnings
+
+    from transformers import TrainingArguments
+
+    kw = dict(
+        output_dir=str(out), run_name=cfg.run_name, seed=cfg.seed,
+        num_train_epochs=cfg.epochs, learning_rate=cfg.lr, lr_scheduler_type="cosine",
+        warmup_steps=cfg.warmup_ratio, weight_decay=cfg.weight_decay,
+        per_device_train_batch_size=cfg.batch_size, per_device_eval_batch_size=cfg.batch_size,
+        gradient_accumulation_steps=cfg.grad_accum, bf16=bf16, fp16=not bf16,
+        logging_steps=10, eval_strategy="steps", eval_steps=50,
+        save_strategy="steps", save_steps=100, save_total_limit=2,
+        report_to=cfg.report_to, remove_unused_columns=False,
+        dataloader_num_workers=2, train_sampling_strategy="group_by_length")
+    known = {f.name for f in dataclasses.fields(TrainingArguments)}
+    dropped = sorted(set(kw) - known)
+    if dropped:
+        warnings.warn(f"TrainingArguments does not accept {dropped}; ignored")
+    return {k: v for k, v in kw.items() if k in known}
+
+
 def train(cfg: SFTConfig, data: dict, out_dir: str | Path = "runs") -> tuple:
     """Fine-tune and return (model, tok, info). `data` is make_sft.build() output."""
     import torch
@@ -120,17 +146,7 @@ def train(cfg: SFTConfig, data: dict, out_dir: str | Path = "runs") -> tuple:
     enc = [e for e in (encode_example(tok, r, cfg.max_len) for r in rows) if e]
     val = [e for e in (encode_example(tok, r, cfg.max_len) for r in data["val"][:200]) if e]
     skipped = len(rows) - len(enc)
-    args = TrainingArguments(
-        output_dir=str(out), run_name=cfg.run_name, seed=cfg.seed,
-        num_train_epochs=cfg.epochs, learning_rate=cfg.lr, lr_scheduler_type="cosine",
-        warmup_ratio=cfg.warmup_ratio, weight_decay=cfg.weight_decay,
-        per_device_train_batch_size=cfg.batch_size, per_device_eval_batch_size=cfg.batch_size,
-        gradient_accumulation_steps=cfg.grad_accum,
-        bf16=dtype == torch.bfloat16, fp16=dtype == torch.float16,
-        logging_steps=10, eval_strategy="steps", eval_steps=50,
-        save_strategy="steps", save_steps=100, save_total_limit=2,
-        report_to=cfg.report_to, remove_unused_columns=False,
-        dataloader_num_workers=2, group_by_length=True)
+    args = TrainingArguments(**training_kwargs(cfg, out, dtype == torch.bfloat16))
     trainer = Trainer(model=model, args=args, train_dataset=enc, eval_dataset=val,
                       data_collator=Collator(tok.pad_token_id))
     t0 = time.time()
